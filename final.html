@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProGD</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;500;700;900&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+  background:#000;
+  color:#fff;
+  font-family:Inter,sans-serif;
+  overflow-x:hidden;
+}
+
+/* CURSOR GLOW */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.12),transparent 260px);
+  pointer-events:none;
+}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  position:relative;
+  padding:30px;
+}
+
+/* YOUR PROFILE IMAGE (FORCED USED) */
+.avatar{
+  width:220px;
+  height:220px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid rgba(255,255,255,.25);
+  box-shadow:0 0 50px rgba(255,255,255,.08);
+}
+
+h1{
+  font-size:3.5rem;
+  font-weight:900;
+  margin-top:20px;
+}
+
+p{color:#aaa;margin-top:6px}
+
+/* BIG ARROW */
+.arrow{
+  position:absolute;
+  bottom:25px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:3.5rem;
+  animation:bounce 1.4s infinite;
+  opacity:.8;
+}
+
+@keyframes bounce{
+  50%{transform:translate(-50%,14px)}
+}
+
+/* SECTION */
+.section{
+  padding:70px 20px;
+}
+
+.title{
+  text-align:center;
+  font-size:2rem;
+  margin-bottom:25px;
+}
+
+.grid{
+  max-width:900px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:20px;
+}
+
+.card{
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:18px;
+  padding:25px;
+  text-align:center;
+}
+
+.value{
+  font-size:2.3rem;
+  font-weight:800;
+}
+
+.label{
+  color:#aaa;
+  margin-top:5px;
+}
+
+/* BUTTONS */
+.links{
+  display:flex;
+  justify-content:center;
+  gap:20px;
+  flex-wrap:wrap;
+}
+
+a.btn{
+  padding:22px 28px;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.15);
+  background:rgba(255,255,255,.05);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  min-width:200px;
+  text-align:center;
+  transition:.25s;
+}
+
+a.btn:hover{
+  transform:translateY(-4px);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:30px;
+  color:#777;
+  border-top:1px solid rgba(255,255,255,.1);
+}
+
+footer a{
+  color:#fff;
+  font-weight:700;
+  text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<div class="hero">
+
+  <!-- YOUR IMAGE (EXACT URL USED) -->
+  <img class="avatar"
+       src="https://cdn.discordapp.com/attachments/1419661924974592083/1512805405749809292/ChatGPT_Image_Jun_6_2026_03_08_26_PM.png?ex=6a256d53&is=6a241bd3&hm=bcb6e89221ba2794981a7514a9282c962603bd85f2fe4fb0f2d84c569459788c&">
+
+  <h1>ProGD</h1>
+
+  <p>A wannabe gd pro</p>
+  <p>Hardest: Sonic Wave</p>
+  <p>GOING FOR TARTARUS</p>
+
+  <div class="arrow">↓</div>
+</div>
+
+<!-- TIKTOK -->
+<div class="section">
+  <div class="title">TikTok Stats</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="value" id="followers">0</div>
+      <div class="label">Followers</div>
+    </div>
+
+    <div class="card">
+      <div class="value" id="likes">0</div>
+      <div class="label">Likes</div>
+    </div>
+
+    <div class="card">
+      <div class="value" id="verified">—</div>
+      <div class="label">Verified</div>
+    </div>
+  </div>
+</div>
+
+<!-- WEBSITE -->
+<div class="section">
+  <div class="title">Website Stats</div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="value" id="visitors">0</div>
+      <div class="label">Visitors</div>
+    </div>
+  </div>
+</div>
+
+<!-- LINKS -->
+<div class="section">
+  <div class="links">
+    <a class="btn" href="https://www.tiktok.com/@ieatmyownkids361">TikTok</a>
+    <a class="btn" href="https://discord.gg/SeED4mgCp">Discord</a>
+  </div>
+</div>
+
+<footer>
+  Made with ♥ by <a href="https://discord.com/users/1290636640678576172">a.j</a>
+</footer>
+
+<script>
+
+/* CURSOR GLOW */
+document.addEventListener("mousemove",e=>{
+  document.documentElement.style.setProperty("--x",e.clientX+"px");
+  document.documentElement.style.setProperty("--y",e.clientY+"px");
+});
+
+/* ANIMATION */
+function animate(id,target){
+  const el=document.getElementById(id);
+  let start=0,t0=performance.now();
+
+  function frame(t){
+    let p=Math.min((t-t0)/1200,1);
+    el.textContent=Math.floor(start+(target-start)*p).toLocaleString();
+    if(p<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* VISITS */
+let visits=parseInt(localStorage.getItem("visits")||"0")+1;
+localStorage.setItem("visits",visits);
+animate("visitors",visits);
+
+/* TIKTOK (WORKING FALLBACK SYSTEM) */
+async function loadTikTok(){
+
+const username="ieatmyownkids361";
+
+const urls=[
+`https://countik.com/api/user/${username}`,
+`https://www.tikwm.com/api/user/info?unique_id=${username}`
+];
+
+for(const url of urls){
+try{
+const res=await fetch(url);
+if(!res.ok) continue;
+const data=await res.json();
+
+let followers=0;
+let likes=0;
+let verified="No";
+
+if(data?.follower_count){
+followers=data.follower_count;
+likes=data.heart_count||0;
+verified=data.is_verified?"Yes":"No";
+}
+
+if(data?.data?.stats){
+followers=data.data.stats.followerCount||0;
+likes=data.data.stats.heartCount||0;
+verified=data.data.user?.verified?"Yes":"No";
+}
+
+animate("followers",followers);
+animate("likes",likes);
+document.getElementById("verified").textContent=verified;
+
+return;
+
+}catch(e){}
+}
+
+document.getElementById("verified").textContent="Unavailable";
+}
+
+loadTikTok();
+
+</script>
+
+</body>
+</html>
